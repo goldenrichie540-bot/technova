@@ -1,0 +1,736 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechNova | Digital Agency</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #7655ef;
+    --background: #f6f7fc;
+    --text: #17182b;
+    --card: #ffffff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    transition: .4s;
+}
+
+body.dark {
+    --background: #11121e;
+    --text: white;
+    --card: #202133;
+}
+
+/* NAVIGATION */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: var(--card);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #00000010;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.theme {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    padding: 90px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero small {
+    color: var(--primary);
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 68px);
+    margin: 25px 0;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: #888;
+    line-height: 1.9;
+    max-width: 500px;
+}
+
+.hero img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px #7655ef30;
+    animation: float 4s infinite ease-in-out;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 27px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    background: #5536c9;
+}
+
+/* GENERAL SECTIONS */
+
+section:not(.hero) {
+    padding: 85px 8%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.heading small {
+    color: var(--primary);
+    letter-spacing: 3px;
+}
+
+.heading h2 {
+    font-size: 38px;
+    margin-top: 15px;
+}
+
+/* ABOUT */
+
+.about {
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #888;
+    line-height: 1.9;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 90px;
+    margin-top: 45px;
+    flex-wrap: wrap;
+}
+
+.stats h2 {
+    color: var(--primary);
+    font-size: 38px;
+}
+
+/* SERVICES */
+
+.services {
+    background: var(--card);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service {
+    padding: 35px;
+    background: var(--background);
+    border-radius: 15px;
+    transition: .4s;
+}
+
+.service:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px #7655ef20;
+}
+
+.service h3 {
+    margin: 20px 0;
+}
+
+.service p {
+    color: #888;
+    line-height: 1.8;
+}
+
+.icon {
+    font-size: 40px;
+}
+
+/* PROJECTS */
+
+.filters {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.filters button {
+    padding: 12px 23px;
+    border: 1px solid var(--primary);
+    border-radius: 25px;
+    margin: 5px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.filters button.active {
+    background: var(--primary);
+    color: white;
+}
+
+.project {
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.project:hover {
+    transform: translateY(-8px);
+}
+
+.project img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.project div {
+    padding: 20px;
+}
+
+.project p {
+    color: #888;
+    margin-top: 10px;
+}
+
+.project.hide {
+    display: none;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--card);
+}
+
+form {
+    max-width: 600px;
+    margin: auto;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 15px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid #aaa5;
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+}
+
+form textarea {
+    height: 140px;
+    resize: vertical;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    color: var(--primary);
+}
+
+/* FOOTER */
+
+footer {
+    background: #17182b;
+    color: white;
+    padding: 40px 8%;
+    text-align: center;
+    line-height: 2;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: .8s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVENESS */
+
+@media(max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--card);
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        padding: 20px 5%;
+    }
+
+    .hero {
+        padding: 70px 5%;
+    }
+
+    section:not(.hero) {
+        padding: 65px 5%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 30px;
+    }
+
+    .heading h2 {
+        font-size: 29px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#" class="logo">Tech<span>Nova.</span></a>
+
+    <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div>
+        <button class="theme" id="theme">☾</button>
+        <button class="menu" id="menu">☰</button>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div>
+        <small>WELCOME TO TECHNOVA</small>
+
+        <h1>Building The <span>Future</span> With Technology.</h1>
+
+        <p>
+            We create innovative websites, beautiful digital
+            experiences and smart technology solutions
+            that help businesses grow.
+        </p>
+
+        <a href="#projects" class="btn">Explore Projects →</a>
+    </div>
+
+    <div>
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85" alt="Developer workspace">
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about reveal" id="about">
+
+    <div class="heading">
+        <small>WHO WE ARE</small>
+        <h2>About TechNova</h2>
+    </div>
+
+    <p>
+        TechNova is a modern digital agency focused on
+        delivering professional web development, creative
+        designs and innovative technology solutions.
+        Our mission is to turn ideas into digital reality.
+    </p>
+
+    <div class="stats">
+        <div>
+            <h2 class="counter" data-target="50">0</h2>
+            <p>Projects</p>
+        </div>
+
+        <div>
+            <h2 class="counter" data-target="30">0</h2>
+            <p>Clients</p>
+        </div>
+
+        <div>
+            <h2 class="counter" data-target="5">0</h2>
+            <p>Years</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services reveal" id="services">
+
+    <div class="heading">
+        <small>WHAT WE OFFER</small>
+        <h2>Our Services</h2>
+    </div>
+
+    <div class="grid">
+
+        <div class="service">
+            <div class="icon">💻</div>
+            <h3>Web Development</h3>
+            <p>We build modern, responsive and professional websites.</p>
+        </div>
+
+        <div class="service">
+            <div class="icon">🎨</div>
+            <h3>Graphic Design</h3>
+            <p>Creative visual designs that make your brand stand out.</p>
+        </div>
+
+        <div class="service">
+            <div class="icon">📱</div>
+            <h3>UI/UX Design</h3>
+            <p>Beautiful and user-friendly digital interfaces.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects reveal" id="projects">
+
+    <div class="heading">
+        <small>OUR PORTFOLIO</small>
+        <h2>Recent Projects</h2>
+    </div>
+
+    <div class="filters">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="web">Websites</button>
+        <button data-filter="design">Design</button>
+    </div>
+
+    <div class="grid">
+
+        <div class="project" data-category="web">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=85" alt="Business website">
+            <div>
+                <h3>Business Dashboard</h3>
+                <p>Website Development</p>
+            </div>
+        </div>
+
+        <div class="project" data-category="design">
+            <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=800&q=85" alt="Graphic design">
+            <div>
+                <h3>Creative Branding</h3>
+                <p>Graphic Design</p>
+            </div>
+        </div>
+
+        <div class="project" data-category="web">
+            <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=800&q=85" alt="Web development">
+            <div>
+                <h3>Modern Website</h3>
+                <p>Web Development</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact reveal" id="contact">
+
+    <div class="heading">
+        <small>CONTACT US</small>
+        <h2>Let's Work Together</h2>
+        <p>Have a project? Send us a message.</p>
+    </div>
+
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="userMessage" placeholder="Your Message" required></textarea>
+
+        <button type="submit" class="btn">Send Message →</button>
+
+        <p id="message" aria-live="polite"></p>
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>TechNova.</h2>
+    <p>Innovation. Creativity. Technology.</p>
+    <p>© 2026 TechNova. All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE MENU
+
+const menu = document.getElementById("menu");
+const nav = document.getElementById("nav");
+
+menu.addEventListener("click", function() {
+    nav.classList.toggle("show");
+    menu.textContent = nav.classList.contains("show") ? "✕" : "☰";
+});
+
+// CLOSE MOBILE MENU
+
+nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function() {
+        nav.classList.remove("show");
+        menu.textContent = "☰";
+    });
+});
+
+// DARK MODE
+
+document.getElementById("theme").addEventListener("click", function() {
+    document.body.classList.toggle("dark");
+
+    this.textContent =
+        document.body.classList.contains("dark") ? "☀" : "☾";
+});
+
+// PROJECT FILTER
+
+const filterButtons = document.querySelectorAll(".filters button");
+const projects = document.querySelectorAll(".project");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", function() {
+
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        this.classList.add("active");
+
+        const filter = this.dataset.filter;
+
+        projects.forEach(project => {
+            const matches = filter === "all" ||
+                project.dataset.category === filter;
+
+            project.classList.toggle("hide", !matches);
+        });
+
+    });
+});
+
+// ANIMATED COUNTERS
+
+const counters = document.querySelectorAll(".counter");
+
+const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            const counter = entry.target;
+            const target = Number(counter.dataset.target);
+            let count = 0;
+
+            const timer = setInterval(() => {
+                count++;
+
+                counter.textContent = count + "+";
+
+                if(count >= target) {
+                    clearInterval(timer);
+                }
+            }, 30);
+
+            counterObserver.unobserve(counter);
+        }
+    });
+}, { threshold: 0.5 });
+
+counters.forEach(counter => counterObserver.observe(counter));
+
+// SCROLL ANIMATION
+
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add("show");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(section => {
+    revealObserver.observe(section);
+});
+
+// CONTACT FORM
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const userMessage = document.getElementById("userMessage").value.trim();
+
+    if(!name || !email || !userMessage) {
+        document.getElementById("message").textContent =
+            "Please fill in all fields.";
+        return;
+    }
+
+    document.getElementById("message").textContent =
+        "Thank you " + name + "! Your form has been submitted successfully in this demo.";
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
